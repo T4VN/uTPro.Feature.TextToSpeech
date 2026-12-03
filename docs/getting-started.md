@@ -23,7 +23,7 @@ dotnet add package uTPro.Feature.TextToSpeech
 
 No `Program.cs` changes are required. The package self-wires its services, migration, background workers and backoffice UI through an Umbraco composer, and uninstalling it leaves nothing running. (Generated audio and the three `uTProTextToSpeech*` tables stay behind as inert data; delete them if you want a fully clean removal.)
 
-Requires Umbraco 16, 17 or 18.
+Requires Umbraco 17 and 18 (`net10.0`).
 
 ## 2. First boot
 

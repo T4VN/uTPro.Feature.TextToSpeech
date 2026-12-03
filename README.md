@@ -2,7 +2,7 @@
 
 **Documentation:** <https://docs.utpro.dev/uTPro.Feature.TextToSpeech/>
 
-Add a **"listen to this article"** player to any Umbraco 16, 17 or 18 page with one line in a template. You pass the text to read, visitors get an accessible audio player (play/pause, speed, progress, resume, download), and you choose the voice from a backoffice workspace. It is **free and offline by default**: the Browser voice needs no API key, no files and no outbound traffic. When you want consistent, higher-quality audio, map a culture to a **server voice** (Piper or Kokoro, fully local, or any OpenAI-compatible speech API). Server audio is generated in the background, cached on disk by content hash and reused, so a page render never waits for a synthesizer.
+Add a **"listen to this article"** player to any Umbraco 17 or 18 page with one line in a template. You pass the text to read, visitors get an accessible audio player (play/pause, speed, progress, resume, download), and you choose the voice from a backoffice workspace. It is **free and offline by default**: the Browser voice needs no API key, no files and no outbound traffic. When you want consistent, higher-quality audio, map a culture to a **server voice** (Piper or Kokoro, fully local, or any OpenAI-compatible speech API). Server audio is generated in the background, cached on disk by content hash and reused, so a page render never waits for a synthesizer.
 
 Part of the uTPro feature family (alongside Simple Cart, Simple Form Builder, SEO Audit and others).
 
@@ -29,7 +29,7 @@ The core works on its own: the Browser voice and the OpenAI-compatible provider 
 dotnet add package uTPro.Feature.TextToSpeech
 ```
 
-That's it. The package **self-wires** its services, migration and backoffice UI through an Umbraco composer, so there are **no changes to your `Program.cs`**. Requires Umbraco 16, 17 or 18 (net9.0 / net10.0).
+That's it. The package **self-wires** its services, migration and backoffice UI through an Umbraco composer, so there are **no changes to your `Program.cs`**. Requires Umbraco 17 and 18 (`net10.0`).
 
 Optional offline voices are separate packages, so the core stays small:
 
@@ -106,20 +106,6 @@ Keep `ApiKey` in user-secrets or environment variables, not in a committed file.
 - The API key is never returned by any endpoint; the backoffice shows only that one is set.
 - Piper is started with an argument list (never a shell), the voice id must be a bare file name inside the models folder, and every run has a timeout.
 - Backoffice endpoints are authenticated; the Voices, Pronunciation and Audio cache tabs need Settings access, the Audio content app needs Content access.
-
-## Building / packing
-
-```bash
-dotnet build uTPro.Feature.TextToSpeech.sln -c Release
-dotnet test tests/uTPro.Feature.TextToSpeech.Tests/uTPro.Feature.TextToSpeech.Tests.csproj -c Release
-pwsh ./pack.ps1
-```
-
-`pack.ps1` wipes `bin`/`obj`, packs the core and both add-ons into `Build/`, evicts the version from the local NuGet cache and mirrors the docs to the public repo.
-
-## Test site
-
-`src/uTPro.Feature.TextToSpeech.TestSite` is a minimal Umbraco 18 host (SQLite, unattended install as `admin@example.com`). Run it yourself with `dotnet run --project src/uTPro.Feature.TextToSpeech.TestSite`, create a document type with a `bodyText` rich text property and a template that calls the player, then publish a page.
 
 ## License
 
